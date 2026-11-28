@@ -40,13 +40,13 @@ func setup() error {
 	return nil
 }
 
-//使用go run main.go  启动测试服务
+// 使用go run main.go  启动测试服务
 func main() {
 	path, _ := os.Getwd()
 
-	ebase.SetProjectPath(path)
-	ebase.Init()
-	eb := ebase.GetEbInstance()
+	gbase.SetProjectPath(path)
+	gbase.Init()
+	eb := gbase.GetEbInstance()
 	//eb.RegisterKafkaHandle("ab_test", consumerGroupHandler{})
 
 	eb.EasyRegisterKafkaHandle("ab_test", ConsumerAbout.SetActionMessages(Action), ConsumerAbout.SetSetup(setup))

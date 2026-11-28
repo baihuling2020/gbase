@@ -33,9 +33,9 @@ type Myconfig struct {
 func main() {
 	path, _ := os.Getwd()
 
-	ebase.SetProjectPath(path)
-	ebase.Init()
-	eb := ebase.GetEbInstance()
+	gbase.SetProjectPath(path)
+	gbase.Init()
+	eb := gbase.GetEbInstance()
 	mycfg := Myconfig{}
 	eb.SelfLoadConfig(&mycfg)
 	log.Printf("++%v", mycfg)

@@ -1,4 +1,4 @@
-package ebase
+package gbase
 
 //
 //import (

@@ -1,6 +1,6 @@
-# ebase
+# gbase
 
-`ebase`是一个使用Go编写的微服务框架，可以通过配置文件切换不同的服务类型。
+`gbase`是一个使用Go编写的微服务框架，可以通过配置文件切换不同的服务类型。
 
 ## 主要功能
 
@@ -10,7 +10,7 @@
 
 ## 快速开始
 ### 方式 1
-要使用`ebase`，首先需要下载和安装Go。然后，可以使用`go get`命令下载并安装`ebase`：
+要使用`gbase`，首先需要下载和安装Go。然后，可以使用`go get`命令下载并安装`gbase`：
 
 ```bash
 go get github.com/baihuling2020/gbase
@@ -29,11 +29,11 @@ go install github.com/baihuling2020/gbasetools
 ebasetools create --type=HTTP --name=my-api-project
 ```
 
-给eb传入当前工作目录， 由于各种原因， 防止ebase获取不到工作目录，或者获取不准确
+给eb传入当前工作目录， 由于各种原因， 防止gbase获取不到工作目录，或者获取不准确
 ```go
 	path, _ := os.Getwd()
 
-	ebase.SetProjectPath(path)
+	gbase.SetProjectPath(path)
 ```
 
 
@@ -73,7 +73,7 @@ logger.Infow("hello world", "name", "zhangsan", "age", 18)
 在代码中使用数据库
 ```go
 import "github.com/baihuling2020/gbase"
-db := ebase.GetDB("db_name")
+db := gbase.GetDB("db_name")
 //此处返回gorm.db对象
 if db == nil {
     panic("数据库不存在")
@@ -90,7 +90,7 @@ db.First(&product, 1)
 在代码中使用redis
 ```go
 import "github.com/baihuling2020/gbase"
-rdb := ebase.GetRedis("redis_name")
+rdb := gbase.GetRedis("redis_name")
 if rdb == nil {
     panic("redis 不存在")
 }
@@ -107,7 +107,7 @@ import (
     "github.com/Shopify/sarama"
 	"github.com/baihuling2020/gbase"
 )
-kp := *ebase.GetKafka("Producer_name")
+kp := *gbase.GetKafka("Producer_name")
 if kp == nil {
     panic("KafkaProducer 不存在")
 }
@@ -150,13 +150,13 @@ micro : # 微服务相关配置  （非必须）
 	//		time.sleep(heart_push_speed  )
     //    }       
 	//}
-	ebase.SetHeartbeatPush(func() error {
+	gbase.SetHeartbeatPush(func() error {
 		log.Println("HeartbeatPush")
 		return nil
 	})
 
 	//增加服务注册   go f()  形式执行一次
-	ebase.SetRegfunc(func() error {
+	gbase.SetRegfunc(func() error {
 		log.Println("Regfunc")
 		return nil
 	})

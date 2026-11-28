@@ -67,12 +67,12 @@ func (a AuthClr) Register(ctx context.Context, in *user.RegisterRequest) (*user.
 	panic("implement me")
 }
 
-//使用go run main.go  启动测试服务
+// 使用go run main.go  启动测试服务
 func main() {
 	path, _ := os.Getwd()
-	ebase.SetProjectPath(path)
-	ebase.Init()
-	eb := ebase.GetEbInstance()
+	gbase.SetProjectPath(path)
+	gbase.Init()
+	eb := gbase.GetEbInstance()
 	s, err := eb.GetGrpcServer()
 	if err != nil {
 		panic(err)

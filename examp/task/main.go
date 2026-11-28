@@ -7,13 +7,13 @@ import (
 	"log"
 )
 
-//使用go run main.go  启动测试服务
+// 使用go run main.go  启动测试服务
 func main() {
 
-	ebase.Init()
-	redisc := ebase.GetRedis("test")
+	gbase.Init()
+	redisc := gbase.GetRedis("test")
 	redisc.Do(context.Background(), "get", "info")
-	eb := ebase.GetEbInstance()
+	eb := gbase.GetEbInstance()
 	s, err := eb.GetTaskServer()
 	//https://github.com/go-co-op/gocron 使用这个库
 	if err != nil {

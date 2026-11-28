@@ -1,4 +1,4 @@
-package ebase
+package gbase
 
 import (
 	"github.com/baihuling2020/gbase/util/LinkTracking"

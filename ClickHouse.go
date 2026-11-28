@@ -1,4 +1,4 @@
-package ebase
+package gbase
 
 import (
 	std_ck "github.com/ClickHouse/clickhouse-go/v2"

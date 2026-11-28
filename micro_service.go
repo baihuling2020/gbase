@@ -1,4 +1,4 @@
-package ebase
+package gbase
 
 import (
 	"github.com/baihuling2020/gbase/logger"
@@ -29,7 +29,7 @@ func (e *Eb) initmicro() {
 		if e.regfunc == nil {
 			panic("未找到 regfunc 方法 \n" +
 				"micro.is_reg 为 true 时  需要设置  regfunc 方法 \n" +
-				"使用 ebase.SetRegfunc() 设置自己的服务注册方法")
+				"使用 gbase.SetRegfunc() 设置自己的服务注册方法")
 		}
 		go e.runRegfunc()
 	}
@@ -38,7 +38,7 @@ func (e *Eb) initmicro() {
 		if e.regfunc == nil {
 			panic("未找到 Removefunc 方法 \n" +
 				"micro.is_remove_service 为 true 时  需要设置  removefunc 方法 \n" +
-				"使用 ebase.SetRemovefunc() 设置自己的服务注册方法")
+				"使用 gbase.SetRemovefunc() 设置自己的服务注册方法")
 		}
 		go e.runRegfunc()
 	}
@@ -47,7 +47,7 @@ func (e *Eb) initmicro() {
 		if e.heartbeatPush == nil {
 			panic("未找到 heartbeatPush 方法 \n" +
 				"micro.is_heart_push 为 true 时  需要设置  heartbeatPush 方法 \n" +
-				"使用 ebase.SetHeartbeatPush() 设置自己的心跳推送方法")
+				"使用 gbase.SetHeartbeatPush() 设置自己的心跳推送方法")
 		}
 		go func(speed int64) {
 			if speed == 0 {
